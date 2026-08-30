@@ -1,0 +1,28 @@
+{
+  "task": "EXP-014f 分类头直接接144基元(监督梯度直通)",
+  "smoke": false,
+  "device": "cuda",
+  "n_episodes": 23,
+  "n_classes": 79,
+  "cls_val_acc": 0.7714285850524902,
+  "majority_baseline": 0.0671957671957672,
+  "G1": true,
+  "boundary": {
+    "boundary_pairs": 56,
+    "adjacent_pairs": 4600,
+    "boundary_L2": 0.4177064294926822,
+    "adjacent_L2": 0.3872386799940242,
+    "ratio": 1.078679509751268
+  },
+  "G2": false,
+  "transfer": {
+    "transfer_val_loss": 0.0015689856372773647,
+    "zero_baseline_loss": 0.3047717809677124,
+    "copy_baseline_loss": 0.0022189943119883537,
+    "improvement_vs_copy": 1.4142850291184992,
+    "improvement_vs_zero": 194.24753132160362
+  },
+  "G3": false,
+  "verdict": "NEGATIVE",
+  "note": "帧级随机划分=相邻帧强相关 val 乐观上界；48维手造特征；23 episodes 小样本；标 △"
+}

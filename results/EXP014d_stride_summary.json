@@ -1,0 +1,47 @@
+{
+  "smoke": false,
+  "strides": [
+    10,
+    30
+  ],
+  "results": {
+    "10": {
+      "task": "EXP-014d 降时间分辨率抽帧重评",
+      "stride": 10,
+      "adjacent_interval_s": 0.33,
+      "gap_steps": 1,
+      "device": "cuda",
+      "n_episodes": 23,
+      "n_frames_subsampled": 1900,
+      "n_sequences": 1509,
+      "transfer_val_loss": 8.061777699401584e-14,
+      "zero_baseline_loss": 0.003628870937973261,
+      "copy_baseline_loss": 3.053370339279113e-16,
+      "improvement_vs_zero": 3628578.410048194,
+      "improvement_vs_copy": 3.053124203192965e-07,
+      "sparsity": 0.875,
+      "data_gate": "FAIL(copy仍≈0，特征在该尺度仍退化)",
+      "verdict": "INVALID(数据门不过)",
+      "note": "转移在基元空间训练；copy基线=窗口末帧复制（真基线）；S=30 主判据 improvement_vs_copy>1.5 为正结果"
+    },
+    "30": {
+      "task": "EXP-014d 降时间分辨率抽帧重评",
+      "stride": 30,
+      "adjacent_interval_s": 1.0,
+      "gap_steps": 1,
+      "device": "cuda",
+      "n_episodes": 23,
+      "n_frames_subsampled": 637,
+      "n_sequences": 281,
+      "transfer_val_loss": 1.3276207910806193e-10,
+      "zero_baseline_loss": 0.0036288707051426172,
+      "copy_baseline_loss": 2.437346834844906e-16,
+      "improvement_vs_zero": 3203559.4870901695,
+      "improvement_vs_copy": 2.1516847004307165e-07,
+      "sparsity": 0.875,
+      "data_gate": "FAIL(copy仍≈0，特征在该尺度仍退化)",
+      "verdict": "INVALID(数据门不过)",
+      "note": "转移在基元空间训练；copy基线=窗口末帧复制（真基线）；S=30 主判据 improvement_vs_copy>1.5 为正结果"
+    }
+  }
+}

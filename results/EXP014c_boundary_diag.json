@@ -1,0 +1,15 @@
+{
+  "task": "EXP-014c 边界跳变诊断",
+  "device": "cuda",
+  "n_episodes": 23,
+  "n_boundary_pairs": 146,
+  "boundary_l2_mean": 0.0037764597502545046,
+  "boundary_cos_mean": 0.9999837810046053,
+  "normal_l2_mean": 0.003903877716772419,
+  "normal_cos_mean": 0.999973862913662,
+  "rand_l2_mean": 0.022239891003757232,
+  "rand_cos_mean": 0.9994453675660201,
+  "ratio_boundary_vs_normal_l2": 0.9673611786204667,
+  "ratio_boundary_vs_rand_l2": 0.16980567708028335,
+  "note": "若 boundary≈normal≈0 且 rand 也小=编码空间无事件信息(适配层无监督实锤)；若 boundary>normal 则事件在编码里、转移模型需重设计"
+}

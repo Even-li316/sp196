@@ -1,0 +1,28 @@
+{
+  "task": "EXP-014e 适配层加子任务监督",
+  "smoke": false,
+  "device": "cuda",
+  "n_episodes": 23,
+  "n_classes": 79,
+  "cls_val_acc": 0.946825385093689,
+  "majority_baseline": 0.0671957671957672,
+  "G1": true,
+  "boundary": {
+    "boundary_pairs": 56,
+    "adjacent_pairs": 4600,
+    "boundary_L2": 0.14698970109124534,
+    "adjacent_L2": 0.15960548488947096,
+    "ratio": 0.920956452048235
+  },
+  "G2": false,
+  "transfer": {
+    "transfer_val_loss": 0.0002965756575576961,
+    "zero_baseline_loss": 0.01980760507285595,
+    "copy_baseline_loss": 0.00045439801760949194,
+    "improvement_vs_copy": 1.5321435656853513,
+    "improvement_vs_zero": 66.78747152918659
+  },
+  "G3": true,
+  "verdict": "PARTIAL",
+  "note": "帧级随机划分=相邻帧强相关 val 乐观上界；48维手造特征；23 episodes 小样本；标 △"
+}

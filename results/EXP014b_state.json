@@ -1,0 +1,15 @@
+{
+  "task": "EXP-014b 视频→状态（加真基线）",
+  "device": "cuda",
+  "n_episodes": 23,
+  "n_sequences": 18566,
+  "n_boundary_frames": 45,
+  "transfer_val_loss": 2.7653095813207074e-08,
+  "zero_baseline_loss": 0.0035985608119517565,
+  "copy_baseline_loss": 5.066433722751042e-14,
+  "improvement_vs_zero": 125590.64596060407,
+  "improvement_vs_copy": 1.7681976690336443e-06,
+  "sparsity": 0.875,
+  "adapter": "真Xici144冻结+域适配层",
+  "note": "转移在基元空间训练；copy基线=上一帧复制（真基线）；sparsity>0.9=编码器退化"
+}
