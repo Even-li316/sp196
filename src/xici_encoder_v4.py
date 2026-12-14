@@ -481,10 +481,13 @@ class PrimitiveHead144(nn.Module):
         l1 = fingerprint[:, :N_P1]
         l2 = fingerprint[:, N_P1:N_P1+N_P2]
         l3 = fingerprint[:, N_P1+N_P2:]
+        # v4 is two-level (14 + 182 = 196): the legacy third level is empty,
+        # so report 0.0 instead of nan (v2's 144-D layout had three levels).
+        l3_val = (l3 > 1e-6).float().mean().item() if l3.shape[1] > 0 else 0.0
         return {
             'l1': (l1 > 1e-6).float().mean().item(),
             'l2': (l2 > 1e-6).float().mean().item(),
-            'l3': (l3 > 1e-6).float().mean().item(),
+            'l3': l3_val,
             'total': (fingerprint > 1e-6).float().mean().item(),
         }
 
@@ -659,8 +662,13 @@ class XiciLoss(nn.Module):
         self.w_niche = w_niche
 
         # 互斥掩码 (78,)
+        # COMBO2_DEFS lists the full 14x14 matrix (196, diagonal included) as the
+        # human-readable lexicon, but the encoder's second level is the 182
+        # off-diagonal ordered pairs. Skip the diagonal so the mask lines up.
         mutex_mask = []
         for p1, p2, _, _ in COMBO2_DEFS:
+            if p1 == p2:
+                continue
             mutex_mask.append(1.0 if MUTEX_MATRIX[p1, p2] > 0.5 else 0.0)
         self.register_buffer('mutex_mask', torch.tensor(mutex_mask))
 
@@ -768,7 +776,7 @@ def test_encoder():
     print(f"  {result['summary']}")
     print(f"  L1活跃: {len(result['l1'])} 个")
     print(f"  L2活跃: {len(result['l2'])} 个")
-    print(f"  L3活跃: {len(result['l3'])} 个")
+    print(f"  L3活跃: {len(result.get('l3', []))} 个（v4 为两层，L3 恒为 0）")
 
     # 生态位
     niche_report = model.niche.report(fingerprint[:, :N_P1])
